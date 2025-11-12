@@ -1,0 +1,51 @@
+
+
+
+<h1>{{ title() }}</h1>
+<hr>
+
+<section class="row">
+  <div class="col-12 col-sm-6">
+    <h3>{{ addCharacter() }}</h3>
+    <input
+      type="text"
+      class="form-control"
+      placeholder="Nombre"
+      [value]="name()"
+      (change)="name.set(txtName.value)"
+      (input)="name.set(txtName.value)"
+      #txtName>
+    <input
+      type="number"
+      class="form-control mt-2"
+      placeholder="Poder"
+      [value]="power()"
+      (input)="power.set(+numPower.value)"
+      #numPower>
+    <button (click)="logCharacter()" class="mt-2 btn btn-primary w-100">{{ addCharacter() }}</button>
+  </div>
+  <div class="col-12 col-sm-6">
+    <h3>{{ listCharacters() }}</h3>
+    <ul>
+      @for (character of characters(); track character.id; let idx = $index) {
+        @if(character.power >= 500) {
+          <li>
+            <span>{{ idx + 1 }}. </span>
+            <span>{{ character.name }}</span>
+            <strong
+              [class.text-danger]="character.power > 9000"
+              [class.text-primary]="character.power < 9000"
+            >
+            <!-- [ngClass]="powerClasses()" -->
+              ({{ character.power }})
+            </strong>
+          </li>
+        } @else {
+          <li>
+            <strong>{{ noShowCharacter() }}</strong>
+          </li>
+        }
+      }
+    </ul>
+  </div>
+</section>

@@ -1,0 +1,23 @@
+<h3>{{ addCharacter() }}</h3>
+<input
+  type="text"
+  class="form-control"
+  placeholder="Nombre"
+  [value]="name()"
+  (change)="name.set(txtName.value)"
+  (input)="name.set(txtName.value)"
+  #txtName
+>
+<input
+  type="number"
+  class="form-control mt-2"
+  placeholder="Poder"
+  [value]="power()"
+  (input)="power.set(+numPower.value)"
+  #numPower
+>
+<button
+  (click)="logCharacter()"
+  class="mt-2 btn btn-primary w-100">
+  {{ addCharacter() }}
+</button>

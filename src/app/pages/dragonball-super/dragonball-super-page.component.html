@@ -1,0 +1,17 @@
+
+
+
+<h1>{{ title() }}</h1>
+<hr>
+
+<section class="row">
+  <div class="col-12 col-sm-6">
+    <dragonball-character-add (newCharacter)="dragonBallService.logCharacter($event)" />
+  </div>
+  <div class="col-12 col-sm-6">
+    <dragonball-character-list
+      listName="Listado"
+      [characters]="dragonBallService.characters()"
+    />
+  </div>
+</section>

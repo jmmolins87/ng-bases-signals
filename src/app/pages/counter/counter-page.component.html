@@ -1,0 +1,23 @@
+
+
+<style>
+  button {
+    width: 80px;
+    height: 40px;
+  }
+  hr {
+    margin-top: 30px;
+    margin-bottom: 30px;
+  }
+</style>
+
+
+<h1>Coutner Component Page</h1>
+<h2>Counter: {{ counter }}</h2>
+<h2>CounterSignal: {{ counterSignal() }}</h2>
+<hr>
+<div style="margin-top: 10px; display: flex; gap: 5px;">
+  <button (click)="increaseBy(1)" [disabled]="counter === 15">+1</button>
+  <button (click)="increaseBy(-1)" [disabled]="counter === 0">-1</button>
+  <button (click)="reset()">Reset</button>
+</div>
